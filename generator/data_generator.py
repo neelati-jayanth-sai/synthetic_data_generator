@@ -2,12 +2,7 @@ import pandas as pd
 from generator.value_generator import ValueGenerator
 
 class DataGenerator:
-    def __init__(
-        self,
-        tables_metadata: dict,
-        shard_context,
-        rows_per_shard: int
-    ):
+    def __init__(self, tables_metadata, shard_context, rows_per_shard):
         self.tables_metadata = tables_metadata
         self.shard_context = shard_context
         self.rows_per_shard = rows_per_shard

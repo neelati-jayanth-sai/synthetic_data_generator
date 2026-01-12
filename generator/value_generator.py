@@ -11,7 +11,7 @@ class ValueGenerator:
         if "INT" in dtype:
             return row_id
 
-        if "DECIMAL" in dtype:
+        if "DECIMAL" in dtype or "NUMERIC" in dtype:
             return round(random.uniform(10, 5000), 2)
 
         if "STRING" in dtype or "VARCHAR" in dtype:

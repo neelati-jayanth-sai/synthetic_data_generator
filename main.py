@@ -13,21 +13,21 @@ def main():
     tables = parser.parse()
 
     print("🧠 Initializing shard context...")
-    shard_cols = set()
-    for meta in tables.values():
-        shard_cols.update(meta["shard_key"])
-
-    shard_context = ShardContext(shard_cols, NUM_SHARDS)
+    shard_context = ShardContext(NUM_SHARDS)
 
     print("🧪 Generating shard-aware synthetic data...")
-    generator = DataGenerator(tables, shard_context, ROWS_PER_SHARD)
+    generator = DataGenerator(
+        tables,
+        shard_context,
+        ROWS_PER_SHARD
+    )
     dataframes = generator.generate()
 
-    print("💾 Writing output files...")
+    print("💾 Writing CSV output...")
     writer = FileWriter(OUTPUT_FOLDER)
     writer.write_csv(dataframes)
 
-    print("✅ Shard-key aware synthetic data generated")
+    print("✅ DONE: Shard-key aware synthetic data generated")
 
 if __name__ == "__main__":
     main()

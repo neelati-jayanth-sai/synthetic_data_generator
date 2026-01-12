@@ -1,0 +1,12 @@
+# SQL parsing (Spark / Iceberg / Trino dialects)
+sqlglot>=20.0.0
+
+# Data generation
+pandas>=2.0.0
+faker>=19.0.0
+
+# Dependency graph (DAG resolution)
+networkx>=3.0
+
+# Optional but recommended
+python-dateutil>=2.8.2
